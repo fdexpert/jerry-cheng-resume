@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>鄭志偉 Jerry Cheng｜資通訊與智慧醫療專家 ICT &amp; Smart Healthcare Expert</title>
+<meta name="description" content="鄭志偉 (Jerry Cheng) — 25 年資通訊與智慧醫療經驗。Jerry Cheng — 25 years of experience in ICT and smart healthcare.">
+<meta property="og:title" content="鄭志偉 Jerry Cheng｜ICT & Smart Healthcare Expert">
+<meta property="og:description" content="25 年資通訊產業經驗，專注智慧醫療創新與數位轉型。25 years in ICT, focused on smart healthcare innovation and digital transformation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#14214d; --navy-2:#1c2c63; --ink:#1b2333; --muted:#5b6478; --line:#e3e7ef;
+  --bg:#f6f7fb; --card:#fff; --accent:#2f5bea; --accent-soft:#e8eefe; --gold:#f2b84b;
+  --side:300px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:"Inter","Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;color:var(--ink);background:var(--bg);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* language visibility */
+html[data-lang="zh"] .en{display:none!important}
+html[data-lang="en"] .zh{display:none!important}
+
+/* layout */
+.side{position:fixed;inset:0 auto 0 0;width:var(--side);background:var(--navy);color:#dfe5f7;display:flex;flex-direction:column;padding:28px 22px;overflow-y:auto;z-index:10}
+.main{margin-left:var(--side);min-height:100vh;padding:48px clamp(20px,5vw,64px) 64px}
+.main-inner{max-width:900px;margin:0 auto}
+
+/* sidebar */
+.avatar{width:120px;height:120px;border-radius:50%;overflow:hidden;border:3px solid rgba(255,255,255,.18);background:var(--navy-2);display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:700;color:#fff;margin-bottom:16px}
+.avatar img{font-size:0;color:transparent;width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.name{font-size:22px;font-weight:700;color:#fff;line-height:1.3}
+.name small{display:block;font-size:14px;font-weight:500;color:#aab6dc;margin-top:2px}
+.tagline{font-size:13.5px;color:#aab6dc;margin-top:8px}
+.lang{display:inline-flex;margin:20px 0 22px;background:rgba(255,255,255,.08);border-radius:999px;padding:3px}
+.lang button{border:0;background:transparent;color:#cfd7f2;font:inherit;font-size:13px;font-weight:600;padding:6px 14px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:#fff;color:var(--navy)}
+.nav{list-style:none;display:flex;flex-direction:column;gap:2px}
+.nav a{display:flex;align-items:center;gap:10px;color:#cfd7f2;padding:10px 12px;border-radius:10px;font-size:14.5px;font-weight:500;text-decoration:none;transition:background .15s}
+.nav a:hover{background:rgba(255,255,255,.07)}
+.nav a[aria-current="page"]{background:#fff;color:var(--navy);font-weight:600}
+.nav .num{font-size:11px;opacity:.6;width:18px}
+.side-foot{margin-top:auto;padding-top:24px;display:flex;flex-direction:column;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;border-radius:10px;font-size:14px;font-weight:600;text-decoration:none!important;transition:transform .1s,opacity .15s}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-ghost{border:1px solid rgba(255,255,255,.25);color:#fff}
+.btn-primary:hover,.btn-ghost:hover{opacity:.9}
+.email{font-size:12.5px;color:#aab6dc;text-align:center;margin-top:4px;word-break:break-all}
+
+/* panels */
+.panel{display:none;animation:fade .25s ease}
+.panel.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.eyebrow{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.25;color:var(--navy);margin:6px 0 14px}
+h2{font-size:clamp(24px,3vw,30px);line-height:1.3;color:var(--navy);margin:6px 0 24px}
+h3{font-size:17px;color:var(--navy);line-height:1.4}
+.lead{font-size:17px;color:var(--muted);max-width:720px}
+p.prose{color:#3a4357;margin-top:18px;font-size:15.5px}
+.sub{font-size:13.5px;color:var(--muted);margin-top:2px}
+
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px;box-shadow:0 1px 2px rgba(20,33,77,.04)}
+.card h3{margin-bottom:10px}
+ul.dots{list-style:none;display:flex;flex-direction:column;gap:6px}
+ul.dots li{position:relative;padding-left:16px;font-size:14.5px;color:#3a4357}
+ul.dots li::before{content:"";position:absolute;left:0;top:.7em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+.stat{background:var(--navy);color:#fff;border-radius:16px;padding:18px 20px}
+.stat b{display:block;font-size:30px;line-height:1.1}
+.stat span{font-size:13px;color:#c3cdf0}
+
+/* timeline */
+.tl{position:relative;margin-top:8px}
+.tl::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.tl-item{position:relative;padding-left:40px;margin-bottom:18px}
+.tl-item::before{content:"";position:absolute;left:2px;top:22px;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--accent)}
+.tl-item.past::before{border-color:#9aa8cf}
+.role{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.date{font-size:13px;font-weight:600;color:var(--accent);background:var(--accent-soft);padding:2px 10px;border-radius:999px;white-space:nowrap}
+.role-title{font-size:14.5px;font-weight:600;color:#3a4357;margin:2px 0 10px}
+.group-label{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin:30px 0 14px}
+
+.edu{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.edu .card{display:flex;flex-direction:column;gap:6px}
+.edu .idx{font-size:12px;font-weight:700;color:var(--accent)}
+
+.proj .card{margin-bottom:16px}
+.proj-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.year{font-size:13px;font-weight:700;color:var(--navy);background:#fff4dc;border:1px solid #f6dfa8;padding:1px 10px;border-radius:999px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.links a{font-size:12.5px;font-weight:600;padding:4px 10px;border:1px solid var(--line);border-radius:8px;background:#fafbfe;text-decoration:none}
+.links a:hover{border-color:var(--accent)}
+
+.phones{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.phone{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.phone b{color:var(--navy);font-size:15.5px}
+.phone .sub{margin:0 0 4px}
+
+.talks .card{margin-bottom:16px}
+.talk{padding:12px 0;border-top:1px solid var(--line)}
+.talk:first-of-type{border-top:0;padding-top:4px}
+.talk b{color:var(--navy);font-size:15px;display:block}
+
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:40px;padding-top:20px;border-top:1px solid var(--line)}
+.pager a{font-size:14px;font-weight:600;text-decoration:none}
+.footer{margin-top:28px;font-size:12.5px;color:#8a93a8}
+
+/* mobile */
+.topbar{display:none}
+@media (max-width:900px){
+  .grid2,.edu,.phones,.stats{grid-template-columns:1fr}
+}
+@media (max-width:820px){
+  :root{--side:0px}
+  .side{position:sticky;inset:auto;top:0;width:auto;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;padding:12px 16px;gap:10px}
+  .side .avatar,.side .tagline,.side-foot{display:none}
+  .name{font-size:17px}.name small{font-size:12px}
+  .lang{margin:0 0 0 auto}
+  .nav{flex-direction:row;overflow-x:auto;width:100%;gap:4px;padding-bottom:2px;scrollbar-width:none}
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{white-space:nowrap;padding:7px 12px;font-size:13.5px}
+  .nav .num{display:none}
+  .main{margin-left:0;padding:28px 18px 48px}
+  .mobile-cta{display:flex!important}
+}
+.mobile-cta{display:none;gap:10px;margin-top:20px;flex-wrap:wrap}
+.mobile-cta .btn-ghost{border-color:var(--line);color:var(--navy)}
+@media print{
+  .side,.pager,.mobile-cta{display:none!important}
+  .main{margin:0;padding:0}
+  .panel{display:block!important;page-break-after:always}
+}
+</style>
+</head>
+<body>
+
+<aside class="side" aria-label="Navigation">
+  <div class="avatar" id="avatar"><img id="avatar-img" src="profile.jpg" alt="鄭志偉 Jerry Cheng"></div>
+  <div class="name">鄭志偉 <small>Jerry Cheng</small></div>
+  <div class="tagline"><span class="zh">資通訊與智慧醫療專家</span><span class="en">ICT &amp; Smart Healthcare Expert</span></div>
+
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-set-lang="zh" aria-pressed="true">中文</button>
+    <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+  </div>
+
+  <nav>
+    <ul class="nav" id="nav">
+      <li><a href="#about"><span class="num">01</span><span class="zh">個人簡介</span><span class="en">About</span></a></li>
+      <li><a href="#experience"><span class="num">02</span><span class="zh">工作經驗</span><span class="en">Experience</span></a></li>
+      <li><a href="#education"><span class="num">03</span><span class="zh">教育背景</span><span class="en">Education</span></a></li>
+      <li><a href="#innovation"><span class="num">04</span><span class="zh">智慧醫療創新成就</span><span class="en">Healthcare Innovation</span></a></li>
+      <li><a href="#htc"><span class="num">05</span><span class="zh">HTC 產品規劃</span><span class="en">HTC Products</span></a></li>
+      <li><a href="#speaking"><span class="num">06</span><span class="zh">公開演講</span><span class="en">Speaking</span></a></li>
+    </ul>
+  </nav>
+
+  <div class="side-foot">
+    <a class="btn btn-primary" href="mailto:dearjerry@gmail.com"><span class="zh">聯絡我</span><span class="en">Contact Me</span></a>
+    <a class="btn btn-ghost" href="https://drive.google.com/file/d/1-CCJQiiCdhK9UUr0xhQSSnx2Zshky2Bv/view?usp=sharing" target="_blank" rel="noopener"><span class="zh">下載完整履歷</span><span class="en">Download Full Résumé</span></a>
+    <div class="email">dearjerry@gmail.com</div>
+  </div>
+</aside>
+
+<main class="main">
+<div class="main-inner">
+
+<!-- ========== 01 ABOUT ========== -->
+<section class="panel" id="p-about">
+  <div class="eyebrow"><span class="zh">個人簡介</span><span class="en">About</span></div>
+  <h1>鄭志偉 (Jerry Cheng)<br><span class="zh">資通訊與智慧醫療專家</span><span class="en">ICT &amp; Smart Healthcare Expert</span></h1>
+  <p class="lead">
+    <span class="zh">擁有25年資通訊產業經驗，專注於智慧醫療創新與數位轉型，結合科技策略與商業模式創新的專業經理人。</span>
+    <span class="en">A seasoned executive with 25 years of experience in the ICT industry, focused on smart healthcare innovation and digital transformation, and combining technology strategy with business model innovation.</span>
+  </p>
+  <div class="mobile-cta">
+    <a class="btn btn-primary" href="mailto:dearjerry@gmail.com"><span class="zh">聯絡我</span><span class="en">Contact Me</span></a>
+    <a class="btn btn-ghost" href="https://drive.google.com/file/d/1-CCJQiiCdhK9UUr0xhQSSnx2Zshky2Bv/view?usp=sharing" target="_blank" rel="noopener"><span class="zh">下載完整履歷</span><span class="en">Download Full Résumé</span></a>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>15</b><span class="zh">年資通訊產業經驗</span><span class="en">years in the ICT industry</span></div>
+    <div class="stat"><b>10</b><span class="zh">年智慧醫療創新經驗</span><span class="en">years in smart healthcare innovation</span></div>
+    <div class="stat"><b>2</b><span class="zh">年歐洲駐外經驗</span><span class="en">years on assignment in Europe</span></div>
+  </div>
+
+  <h2 style="margin-top:40px"><span class="zh">個人特色與專業優勢</span><span class="en">Profile &amp; Core Strengths</span></h2>
+  <div class="grid2" style="margin-top:0">
+    <div class="card">
+      <h3><span class="zh">豐富的產業經驗</span><span class="en">Extensive Industry Experience</span></h3>
+      <ul class="dots">
+        <li><span class="zh">擁有15年資通訊產業工作經驗</span><span class="en">15 years of experience in the ICT industry</span></li>
+        <li><span class="zh">擁有2年歐洲駐外經驗</span><span class="en">2 years of expatriate experience in Europe</span></li>
+        <li><span class="zh">擁有10年智慧醫療產業(AIOT/再生科技)創新工作經驗</span><span class="en">10 years of innovation work in smart healthcare (AIoT / regenerative medicine)</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="zh">專業能力</span><span class="en">Professional Capabilities</span></h3>
+      <ul class="dots">
+        <li><span class="zh">獨特的科技策略與商業模式創新</span><span class="en">Distinctive approach to technology strategy and business model innovation</span></li>
+        <li><span class="zh">具有台灣科技界與醫療界豐厚人脈</span><span class="en">Extensive network across Taiwan's technology and healthcare sectors</span></li>
+        <li><span class="zh">崇尚創業家精神、樂於接受創新領域挑戰</span><span class="en">Entrepreneurial mindset; eager to take on challenges in new fields</span></li>
+        <li><span class="zh">善於問題分析與解決方案</span><span class="en">Strong at problem analysis and designing solutions</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="prose">
+    <span class="zh">我是一位資深專業的資通訊與智慧醫療領域專家，擁有跨越多個產業的豐富經驗。職業生涯橫跨了手機製造、智慧醫療解決方案開發以及再生科技等領域，展現了我在科技創新與商業發展方面的多元才能。我的專業不僅限於技術層面，更包括了策略規劃、商務開發以及跨部門資源整合的能力。</span>
+    <span class="en">I am a senior professional in ICT and smart healthcare, with broad experience across several industries. My career spans mobile phone manufacturing, smart healthcare solution development and regenerative medicine, reflecting a versatile track record in technology innovation and business development. My expertise goes beyond technology to include strategic planning, business development and the integration of resources across departments.</span>
+  </p>
+  <p class="prose">
+    <span class="zh">我曾在英國工作兩年，負責歐洲市場的產品規劃與推廣，使我成為一位具有國際視野的專業工作者，這段經驗使我能夠從全球角度思考問題並提出解決方案。我的創新思維和執行力在智慧醫療領域尤為突出，成功推動了多個開創性的專案，為台灣的醫療科技發展做出了重要貢獻。</span>
+    <span class="en">I spent two years working in the United Kingdom, responsible for product planning and promotion in the European market. That experience gave me an international perspective and taught me to approach problems and solutions from a global point of view. My innovative thinking and execution have been especially evident in smart healthcare, where I have driven a number of pioneering projects that contributed significantly to the development of healthcare technology in Taiwan.</span>
+  </p>
+</section>
+
+<!-- ========== 02 EXPERIENCE ========== -->
+<section class="panel" id="p-experience">
+  <div class="eyebrow"><span class="zh">專業工作經驗</span><span class="en">Professional Experience</span></div>
+  <h2><span class="zh">專業工作經驗</span><span class="en">Professional Experience</span></h2>
+
+  <div class="tl">
+    <div class="tl-item">
+      <div class="card">
+        <div class="role">
+          <h3><span class="zh">樂迦再生科技股份有限公司</span><span class="en">Locus Cell Co., Ltd. (樂迦再生科技)</span></h3>
+          <span class="date"><span class="zh">2023年9月 – 迄今</span><span class="en">Sep 2023 – Present</span></span>
+        </div>
+        <div class="role-title"><span class="zh">副總經理 / 數位長</span><span class="en">Deputy General Manager / Chief Digital Officer</span></div>
+        <ul class="dots">
+          <li><span class="zh">規劃竹北廠數位細胞生產工廠之相關資訊建設</span><span class="en">Planned the IT infrastructure for the digital cell-manufacturing plant in Zhubei</span></li>
+          <li><span class="zh">發展GMP製程AI演算法與知識管理系統</span><span class="en">Developed AI algorithms for GMP processes and a knowledge management system</span></li>
+          <li><span class="zh">負責亞洲最大細胞製劑GMP藥廠的數位化營運管理與策略執行</span><span class="en">Led digital operations management and strategy execution for Asia's largest GMP cell-therapy manufacturing facility</span></li>
+          <li><span class="zh">領導藥廠品質管理體系升級、生產流程優化、供應鏈協同管理</span><span class="en">Led upgrades to the quality management system, production process optimization and supply-chain coordination</span></li>
+          <li><span class="zh">制定數位化轉型戰略並落地實施</span><span class="en">Defined the digital transformation strategy and drove its implementation</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="card">
+        <div class="role">
+          <h3><span class="zh">華碩電腦 / 華碩健康</span><span class="en">ASUS / ASUS Health</span></h3>
+          <span class="date"><span class="zh">2021年3月 – 2023年8月</span><span class="en">Mar 2021 – Aug 2023</span></span>
+        </div>
+        <div class="role-title"><span class="zh">智慧醫療，商務開發專業處長 / 副總經理</span><span class="en">Smart Healthcare — Business Development Director / Deputy General Manager</span></div>
+        <ul class="dots">
+          <li><span class="zh">推廣華碩集團智慧醫療產品方案</span><span class="en">Promoted the ASUS Group's smart healthcare products and solutions</span></li>
+          <li><span class="zh">協助國內醫療機構夥伴發展醫療創新產品</span><span class="en">Helped partner healthcare institutions in Taiwan develop innovative medical products</span></li>
+          <li><span class="zh">拓展醫療相關跨業創新商業模式</span><span class="en">Expanded cross-industry business models in healthcare</span></li>
+          <li><span class="zh">管理華碩健康公司營運</span><span class="en">Managed the operations of ASUS Health</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="card">
+        <div class="role">
+          <h3>HTC DeepQ</h3>
+          <span class="date"><span class="zh">2017年9月 – 2021年2月</span><span class="en">Sep 2017 – Feb 2021</span></span>
+        </div>
+        <div class="role-title"><span class="zh">商務開發部門，資深處長</span><span class="en">Business Development — Senior Director</span></div>
+        <ul class="dots">
+          <li><span class="zh">針對台灣與海外市場建立"DeepQ"新品牌</span><span class="en">Built the new "DeepQ" brand for Taiwan and overseas markets</span></li>
+          <li><span class="zh">協同世界各地夥伴開發醫療創新產品</span><span class="en">Developed innovative healthcare products with partners worldwide</span></li>
+          <li><span class="zh">發展創新商業模式</span><span class="en">Developed new business models</span></li>
+          <li><span class="zh">拓展海外市場(大陸、歐洲、中東)</span><span class="en">Expanded into overseas markets (China, Europe, Middle East)</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <p class="prose">
+    <span class="zh">在樂迦再生科技的工作中，我深入參與了GMP藥廠的數位化轉型，特別是探索AI人工智慧技術（尤其是大語言模型LLM）在提升藥廠營運效率、優化決策流程、降低管理成本以及構建智慧化管理體系方面的應用潛力。我積極探索將AI技術應用於藥廠品質管理、風險預警與合規性管理等關鍵業務環節的創新路徑。</span>
+    <span class="en">At Locus Cell, I have been closely involved in the digital transformation of a GMP pharmaceutical plant, in particular exploring how AI — especially large language models (LLMs) — can raise operational efficiency, improve decision-making, lower management costs and build an intelligent management system. I actively explore new ways to apply AI to critical functions such as quality management, risk early-warning and compliance management.</span>
+  </p>
+
+  <div class="group-label"><span class="zh">我的更多專業經歷</span><span class="en">Earlier Career</span></div>
+  <div class="tl">
+    <div class="tl-item past">
+      <div class="card">
+        <div class="role">
+          <h3><span class="zh">HTC 智慧醫療事業部</span><span class="en">HTC Healthcare Business Unit</span></h3>
+          <span class="date"><span class="zh">2015年8月 – 2017年9月</span><span class="en">Aug 2015 – Sep 2017</span></span>
+        </div>
+        <div class="role-title"><span class="zh">商務開發，資深處長</span><span class="en">Business Development — Senior Director</span></div>
+        <ul class="dots">
+          <li><span class="zh">尋求潛在智慧醫療產業策略合作夥伴</span><span class="en">Identified potential strategic partners in the smart healthcare industry</span></li>
+          <li><span class="zh">進行目標市場分析與策略規劃</span><span class="en">Conducted target-market analysis and strategic planning</span></li>
+          <li><span class="zh">監督與協調外部專案</span><span class="en">Oversaw and coordinated external projects</span></li>
+          <li><span class="zh">整合內部跨部門資源</span><span class="en">Integrated cross-departmental resources internally</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tl-item past">
+      <div class="card">
+        <div class="role">
+          <h3><span class="zh">HTC / 前瞻技術處</span><span class="en">HTC / Advanced Technology Division</span></h3>
+          <span class="date"><span class="zh">2011年12月 – 2015年7月</span><span class="en">Dec 2011 – Jul 2015</span></span>
+        </div>
+        <div class="role-title"><span class="zh">策略規劃，處長</span><span class="en">Strategic Planning — Director</span></div>
+        <ul class="dots">
+          <li><span class="zh">領導策略規劃創新團隊，包含使用者行為研究(UX)、互動設計(UI)、工業設計(ID)與專案管理(PM)</span><span class="en">Led an innovation and strategic planning team spanning user research (UX), interaction design (UI), industrial design (ID) and project management (PM)</span></li>
+          <li><span class="zh">監督與協調外部專案</span><span class="en">Oversaw and coordinated external projects</span></li>
+          <li><span class="zh">整合內部跨部門資源</span><span class="en">Integrated cross-departmental resources internally</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tl-item past">
+      <div class="card">
+        <div class="role">
+          <h3><span class="zh">HTC / 產品企劃處</span><span class="en">HTC / Product Planning Division</span></h3>
+          <span class="date"><span class="zh">2008年4月 – 2011年11月</span><span class="en">Apr 2008 – Nov 2011</span></span>
+        </div>
+        <div class="role-title"><span class="zh">經理</span><span class="en">Manager</span></div>
+        <ul class="dots">
+          <li><span class="zh">規劃HTC創新/旗艦產品</span><span class="en">Planned HTC's innovative and flagship products</span></li>
+          <li><span class="zh">研究與發展手機相關技術趨勢</span><span class="en">Researched and tracked mobile technology trends</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tl-item past">
+      <div class="card">
+        <div class="role">
+          <h3><span class="zh">HTC 歐洲總部</span><span class="en">HTC European Headquarters</span></h3>
+          <span class="date"><span class="zh">2006年9月 – 2008年3月</span><span class="en">Sep 2006 – Mar 2008</span></span>
+        </div>
+        <div class="role-title"><span class="zh">產品行銷部，產品經理</span><span class="en">Product Marketing — Product Manager</span></div>
+        <ul class="dots">
+          <li><span class="zh">規劃歐洲區產品組合</span><span class="en">Planned the product portfolio for the European region</span></li>
+          <li><span class="zh">協助歐洲區業務產品推廣</span><span class="en">Supported product promotion for European sales</span></li>
+          <li><span class="zh">主要負責客戶: T-Mobile, O2, Hutchison (3 mobile)</span><span class="en">Key accounts: T-Mobile, O2, Hutchison (3 Mobile)</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <p class="prose">
+    <span class="zh">在我長達15年的HTC工作生涯中，從歐洲市場的產品經理開始，逐步晉升至策略規劃部門處長和智慧醫療事業部資深處長。這段經歷使我積累了豐富的產品規劃、市場分析和策略發展經驗，為我後來在智慧醫療領域的發展奠定了堅實基礎。我的跨部門協調能力和國際視野使我能夠有效地推動創新項目並實現商業目標。</span>
+    <span class="en">Over 15 years at HTC, I rose from product manager for the European market to Director of Strategic Planning and then Senior Director of the Healthcare Business Unit. These years gave me deep experience in product planning, market analysis and strategy development, and laid a solid foundation for my later work in smart healthcare. My ability to coordinate across departments, together with an international outlook, has allowed me to drive innovation projects and deliver on business goals.</span>
+  </p>
+</section>
+
+<!-- ========== 03 EDUCATION ========== -->
+<section class="panel" id="p-education">
+  <div class="eyebrow"><span class="zh">教育背景</span><span class="en">Education</span></div>
+  <h2><span class="zh">教育背景</span><span class="en">Education</span></h2>
+  <div class="edu">
+    <div class="card">
+      <div class="idx">01</div>
+      <h3><span class="zh">國立台灣大學</span><span class="en">National Taiwan University</span></h3>
+      <div><span class="zh">管理學院商學研究所博士班</span><span class="en">Ph.D. Program, Graduate Institute of Business Administration, College of Management</span></div>
+      <div class="sub"><span class="zh">2025年9月，台灣</span><span class="en">Sep 2025, Taiwan</span></div>
+    </div>
+    <div class="card">
+      <div class="idx">02</div>
+      <h3><span class="zh">國立台灣大學</span><span class="en">National Taiwan University</span></h3>
+      <div><span class="zh">管理學院碩士在職專班 (EMBA)</span><span class="en">Executive MBA (EMBA), College of Management</span></div>
+      <div class="sub"><span class="zh">2024年6月，台灣</span><span class="en">Jun 2024, Taiwan</span></div>
+    </div>
+    <div class="card">
+      <div class="idx">03</div>
+      <h3><span class="zh">艾希特大學</span><span class="en">University of Exeter</span></h3>
+      <div><span class="zh">國際企業管理碩士</span><span class="en">M.A. in International Business Management</span></div>
+      <div class="sub"><span class="zh">2006年6月，英國</span><span class="en">Jun 2006, United Kingdom</span></div>
+    </div>
+  </div>
+  <p class="prose">
+    <span class="zh">我擁有深厚的學術背景，橫跨工業管理、國際企業管理和高階管理領域。教育經歷反映了我對持續學習和專業發展的承諾，從國立屏東科技大學的工業管理技術系學士學位，到英國艾希特大學的國際企業管理碩士，再到最近在國立台灣大學攻讀的EMBA學位，這些教育經歷為我提供了全面的管理知識和國際視野，使我能夠在快速變化的科技和醫療產業中保持競爭力。</span>
+    <span class="en">My academic background spans industrial management, international business and executive management, and reflects a commitment to continuous learning and professional growth: from a bachelor's degree in Industrial Management at National Pingtung University of Science and Technology, to a master's in International Business Management at the University of Exeter in the UK, and most recently an EMBA at National Taiwan University. Together these have given me broad management knowledge and an international perspective that keep me competitive in the fast-changing technology and healthcare industries.</span>
+  </p>
+</section>
+
+<!-- ========== 04 INNOVATION ========== -->
+<section class="panel proj" id="p-innovation">
+  <div class="eyebrow"><span class="zh">智慧醫療創新成就</span><span class="en">Smart Healthcare Innovation</span></div>
+  <h2><span class="zh">智慧醫療創新成就</span><span class="en">Smart Healthcare Achievements</span></h2>
+
+  <div class="card">
+    <div class="proj-head"><h3><span class="zh">蘭醫師 AI / Blockchain Chatbot</span><span class="en">"Dr. Lan" AI / Blockchain Chatbot</span></h3><span class="year">2019</span></div>
+    <ul class="dots">
+      <li><span class="zh">台灣第一個醫學中心跨院區並採用區塊鏈資料保護醫療服務照護對話機器人</span><span class="en">Taiwan's first cross-campus healthcare chatbot at a medical center to protect patient data with blockchain</span></li>
+      <li><span class="zh">與彰化基督教醫院合作</span><span class="en">In partnership with Changhua Christian Hospital</span></li>
+    </ul>
+    <div class="links"><a href="https://www.ettoday.net/news/20190121/1361546.htm" target="_blank" rel="noopener"><span class="zh">新聞報導</span><span class="en">News coverage</span> · ETtoday</a></div>
+  </div>
+
+  <div class="card">
+    <div class="proj-head"><h3><span class="zh">台北醫學大學 VR 解剖實驗室</span><span class="en">Taipei Medical University VR Anatomy Lab</span></h3><span class="year">2018</span></div>
+    <ul class="dots">
+      <li><span class="zh">全球首創規模最大VR解剖實驗室，獲富比世雜誌報導</span><span class="en">The world's first and largest VR anatomy lab, featured in Forbes</span></li>
+      <li><span class="zh">與台北醫學大學合作</span><span class="en">In partnership with Taipei Medical University</span></li>
+    </ul>
+    <div class="links">
+      <a href="https://www.setn.com/News.aspx?NewsID=464101" target="_blank" rel="noopener"><span class="zh">新聞報導</span><span class="en">News coverage</span> · SETN</a>
+      <a href="https://www.forbes.com/sites/solrogers/2019/03/15/virtual-reality-the-learning-aid-of-the-21st-century/#56f081c0139b" target="_blank" rel="noopener"><span class="zh">富比世報導</span><span class="en">Forbes article</span></a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="proj-head"><h3><span class="zh">疾管家 AI Chatbot</span><span class="en">Taiwan CDC AI Chatbot (疾管家)</span></h3><span class="year">2017</span></div>
+    <ul class="dots">
+      <li><span class="zh">台灣第一個公共醫療照護對話機器人</span><span class="en">Taiwan's first public healthcare chatbot</span></li>
+      <li><span class="zh">與疾管署合作，創政府等級首次提供公共服務對話機器人</span><span class="en">Built with Taiwan CDC — the first public-service chatbot offered at the government level</span></li>
+      <li><span class="zh">Covid-19期間，為台灣民眾服務，使用者達千萬。</span><span class="en">Served the people of Taiwan during COVID-19, reaching ten million users</span></li>
+    </ul>
+    <div class="links"><a href="https://futurecity.cw.com.tw/article/1373" target="_blank" rel="noopener"><span class="zh">新聞報導</span><span class="en">News coverage</span> · CommonWealth Future City</a></div>
+  </div>
+
+  <p class="prose">
+    <span class="zh">我在智慧醫療領域的創新經驗豐富，曾經參與開發的多個專案都是台灣醫療科技的重要里程碑。從台灣第一個公共醫療照護對話機器人「疾管家」，到全球首創規模最大的VR解剖實驗室，再到採用區塊鏈技術保護醫療資料的「蘭醫師」對話機器人，這些專案不僅展示了個人的創新能力，也為台灣的醫療服務帶來了革命性的變化。這些成就獲得了國內外媒體的廣泛報導，包括富比世雜誌，呈現出我在智慧醫療領域的創新精神。</span>
+    <span class="en">I have a strong record of innovation in smart healthcare, and several projects I helped develop are milestones for healthcare technology in Taiwan: from the Taiwan CDC chatbot, the country's first public healthcare chatbot, to the world's first and largest VR anatomy lab, to the "Dr. Lan" chatbot that protects medical data with blockchain. These projects show my capacity for innovation and brought transformative change to healthcare services in Taiwan. They have been widely covered by Taiwanese and international media, including Forbes.</span>
+  </p>
+
+  <div class="group-label"><span class="zh">更多創新成就</span><span class="en">More Achievements</span></div>
+
+  <div class="card">
+    <div class="proj-head"><h3><span class="zh">萬小芳 AI Chatbot</span><span class="en">"Wan Xiao-Fang" AI Chatbot</span></h3><span class="year">2017</span></div>
+    <ul class="dots">
+      <li><span class="zh">台灣第一個醫學中心醫療服務照護對話機器人</span><span class="en">Taiwan's first healthcare chatbot at a medical center</span></li>
+      <li><span class="zh">與萬芳醫院合作</span><span class="en">In partnership with Wan Fang Hospital</span></li>
+    </ul>
+    <div class="links"><a href="https://www.ithome.com.tw/news/118812" target="_blank" rel="noopener"><span class="zh">新聞報導</span><span class="en">News coverage</span> · iThome</a></div>
+  </div>
+
+  <div class="card">
+    <div class="proj-head"><h3><span class="zh">馬偕醫生館 App</span><span class="en">Mackay Memorial Hospital Telehealth App (馬偕醫生館)</span></h3><span class="year">2016</span></div>
+    <ul class="dots">
+      <li><span class="zh">台灣第一個遠距智慧醫療照護App，台灣第一個首次獲得國際智慧醫療大獎</span><span class="en">Taiwan's first telehealth care app, and the first from Taiwan to win an international smart healthcare award</span></li>
+    </ul>
+    <div class="links">
+      <a href="https://www.trademag.org.tw/page/itemsd/?id=712795&amp;no=41" target="_blank" rel="noopener"><span class="zh">得獎記錄</span><span class="en">Award record</span> · Trademag</a>
+      <a href="http://smartcity.org.tw/apps_detail.php?id=50" target="_blank" rel="noopener"><span class="zh">得獎記錄</span><span class="en">Award record</span> · Smart City Taiwan</a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 05 HTC ========== -->
+<section class="panel" id="p-htc">
+  <div class="eyebrow"><span class="zh">HTC 旗艦與創新產品規劃</span><span class="en">HTC Flagship &amp; Innovation Products</span></div>
+  <h2><span class="zh">HTC 旗艦與創新產品規劃 (2009–2012)</span><span class="en">HTC Flagship Product Planning (2009–2012)</span></h2>
+  <div class="phones">
+    <div class="phone"><div class="sub"><span class="zh">2009年9月</span><span class="en">Sep 2009</span></div><b>HTC HD2</b><div><span class="zh">全球首支電容式觸控 Windows Mobile Phone</span><span class="en">The world's first Windows Mobile phone with a capacitive touchscreen</span></div></div>
+    <div class="phone"><div class="sub"><span class="zh">2010年9月</span><span class="en">Sep 2010</span></div><b>HTC Desire HD</b><div><span class="zh">全球首支金屬外殼與最大螢幕 (4.3") Android 手機</span><span class="en">The world's first Android phone with a metal unibody and the largest screen of its time (4.3")</span></div></div>
+    <div class="phone"><div class="sub"><span class="zh">2011年4月</span><span class="en">Apr 2011</span></div><b>HTC Sensation</b><div><span class="zh">全球最快高速連網 Android 手機，具備 2.5D 觸控螢幕與金屬機身設計</span><span class="en">The world's fastest high-speed-data Android phone, with a 2.5D touchscreen and a metal body</span></div></div>
+    <div class="phone"><div class="sub"><span class="zh">2011年5月</span><span class="en">May 2011</span></div><b>HTC Flyer</b><div><span class="zh">全球首款 Android 支援觸控筆輸入平板電腦</span><span class="en">The world's first Android tablet with stylus input</span></div></div>
+    <div class="phone"><div class="sub"><span class="zh">2011年6月</span><span class="en">Jun 2011</span></div><b>HTC EVO 3D</b><div><span class="zh">全球首款支援裸眼 3D 影像拍攝與顯示 Android 手機</span><span class="en">The world's first Android phone to capture and display glasses-free 3D</span></div></div>
+    <div class="phone"><div class="sub"><span class="zh">2012年4月</span><span class="en">Apr 2012</span></div><b>HTC One X</b><div><span class="zh">全球首款四核心高速連網 Android 手機</span><span class="en">The world's first quad-core high-speed-data Android phone</span></div></div>
+  </div>
+  <p class="prose">
+    <span class="zh">我的創新成就不僅限於智慧醫療領域，在我早期於HTC的職業生涯中，我參與規劃了多款開創性的旗艦手機產品。這些產品在當時都代表了行動科技的最前沿，包括全球首支電容式觸控Windows Mobile手機、首款支援裸眼3D影像的Android手機，以及首款四核心高速連網Android手機等。這些經驗展示了我在產品創新和技術趨勢掌握的卓越能力，為我後來在智慧醫療領域的創新工作奠定了堅實基礎。</span>
+    <span class="en">My innovation work extends beyond healthcare. Earlier in my career at HTC, I helped plan a series of pioneering flagship phones that stood at the leading edge of mobile technology, including the world's first capacitive-touch Windows Mobile phone, the first Android phone with glasses-free 3D, and the first quad-core high-speed-data Android phone. This experience demonstrates my strength in product innovation and in reading technology trends, and laid a solid foundation for my later innovation work in smart healthcare.</span>
+  </p>
+</section>
+
+<!-- ========== 06 SPEAKING ========== -->
+<section class="panel talks" id="p-speaking">
+  <div class="eyebrow"><span class="zh">公開演講經歷</span><span class="en">Public Speaking</span></div>
+  <h2><span class="zh">公開演講經歷</span><span class="en">Speaking Engagements</span></h2>
+
+  <div class="card">
+    <div class="proj-head"><h3>2019</h3></div>
+    <div class="talk">
+      <b><span class="zh">InnoVEX Mini Saloon &amp; Demo Pitch 生技醫療 x ICT 跨界交流</span><span class="en">InnoVEX Mini Saloon &amp; Demo Pitch: Biotech &amp; Healthcare × ICT Cross-Industry Exchange</span></b>
+      <div class="sub"><span class="zh">日期：2019年2月19日｜主辦者：經濟部工業局</span><span class="en">Feb 19, 2019 · Hosted by the Industrial Development Bureau, Ministry of Economic Affairs</span></div>
+      <div class="links"><a href="https://www.accupass.com/event/1901040701111071248692" target="_blank" rel="noopener"><span class="zh">活動連結</span><span class="en">Event page</span></a></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="proj-head"><h3><span class="zh">2018 — 多場智慧醫療相關演講</span><span class="en">2018 — Talks on Smart Healthcare</span></h3></div>
+    <div class="talk">
+      <b><span class="zh">AI浪潮中 — 醫院的機會與抉擇</span><span class="en">Hospitals in the AI Wave: Opportunities and Choices</span></b>
+      <div class="sub"><span class="zh">2018年6月2日｜主辦者：衛生福利部桃園醫院、社團法人台灣健康產業平衡計分卡管理協會</span><span class="en">Jun 2, 2018 · Hosted by Taoyuan General Hospital (Ministry of Health and Welfare) and the Taiwan Healthcare Balanced Scorecard Management Association</span></div>
+    </div>
+    <div class="talk">
+      <b><span class="zh">探索智慧及精準醫療未來趨勢研討會</span><span class="en">Seminar: Future Trends in Smart and Precision Medicine</span></b>
+      <div class="sub"><span class="zh">2018年7月19日｜主辦者：台灣物聯網產業技術協會</span><span class="en">Jul 19, 2018 · Hosted by the Taiwan Internet of Things Industry Technology Association</span></div>
+    </div>
+    <div class="talk">
+      <b><span class="zh">人工智慧SIG探討智慧醫療及智慧金融應用</span><span class="en">AI SIG: Applications in Smart Healthcare and Smart Finance</span></b>
+      <div class="sub"><span class="zh">2018年9月19日｜主辦者：台灣雲端物聯網產業協會</span><span class="en">Sep 19, 2018 · Hosted by the Taiwan Cloud Computing &amp; IoT Association</span></div>
+    </div>
+    <div class="talk">
+      <b><span class="zh">工業局醫療電子產業技術商機研討會</span><span class="en">IDB Seminar on Business Opportunities in Medical Electronics</span></b>
+      <div class="sub"><span class="zh">2018年10月3日｜主辦者：經濟部工業局</span><span class="en">Oct 3, 2018 · Hosted by the Industrial Development Bureau, Ministry of Economic Affairs</span></div>
+    </div>
+  </div>
+
+  <p class="prose">
+    <span class="zh">我經常受邀在各種專業場合發表演講，分享我在智慧醫療和科技創新領域的見解和經驗。演講主題涵蓋了AI在醫療領域的應用、智慧醫療的未來趨勢、以及醫療電子產業的技術商機等。這些演講活動由政府部門、醫療機構和產業協會等重要組織主辦，顯示了我在業界的專業地位和影響力。通過這些公開演講，不僅分享了自己的專業知識，也為台灣的智慧醫療發展貢獻了寶貴的見解，促進了產業的交流與合作。</span>
+    <span class="en">I am regularly invited to speak at professional events, sharing my views and experience in smart healthcare and technology innovation. Topics include AI applications in healthcare, future trends in smart healthcare, and business opportunities in the medical electronics industry. These events were hosted by government agencies, healthcare institutions and industry associations, reflecting my professional standing in the field. Through these talks I have shared my expertise, contributed ideas to the development of smart healthcare in Taiwan, and helped foster exchange and collaboration across the industry.</span>
+  </p>
+</section>
+
+<div class="pager" id="pager"></div>
+<div class="footer">© 鄭志偉 Jerry Cheng · <a href="mailto:dearjerry@gmail.com">dearjerry@gmail.com</a></div>
+
+</div>
+</main>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  var ids = ['about','experience','education','innovation','htc','speaking'];
+  var labels = {
+    zh:{about:'個人簡介',experience:'工作經驗',education:'教育背景',innovation:'智慧醫療創新成就',htc:'HTC 產品規劃',speaking:'公開演講',prev:'← 上一頁',next:'下一頁 →'},
+    en:{about:'About',experience:'Experience',education:'Education',innovation:'Healthcare Innovation',htc:'HTC Products',speaking:'Speaking',prev:'← Previous',next:'Next →'}
+  };
+
+  function store(k,v){ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v);}catch(e){ return null; } }
+
+  function setLang(l){
+    if(l!=='en') l='zh';
+    root.setAttribute('data-lang', l);
+    root.setAttribute('lang', l==='en' ? 'en' : 'zh-Hant');
+    document.title = l==='en' ? 'Jerry Cheng | ICT & Smart Healthcare Expert' : '鄭志偉 Jerry Cheng｜資通訊與智慧醫療專家';
+    document.querySelectorAll('[data-set-lang]').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.setLang===l ? 'true':'false'); });
+    store('lang', l);
+    renderPager();
+  }
+
+  function current(){ var h = location.hash.replace('#',''); return ids.indexOf(h)>-1 ? h : 'about'; }
+
+  function show(){
+    var id = current();
+    ids.forEach(function(s){ document.getElementById('p-'+s).classList.toggle('active', s===id); });
+    document.querySelectorAll('#nav a').forEach(function(a){
+      if(a.getAttribute('href')==='#'+id) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
+    });
+    renderPager();
+    window.scrollTo(0,0);
+  }
+
+  function renderPager(){
+    var l = root.getAttribute('data-lang') || 'zh', i = ids.indexOf(current()), p = document.getElementById('pager'), h='';
+    h += i>0 ? '<a href="#'+ids[i-1]+'">'+labels[l].prev+'　'+labels[l][ids[i-1]]+'</a>' : '<span></span>';
+    h += i<ids.length-1 ? '<a href="#'+ids[i+1]+'">'+labels[l][ids[i+1]]+'　'+labels[l].next+'</a>' : '<span></span>';
+    p.innerHTML = h;
+  }
+
+  document.querySelectorAll('[data-set-lang]').forEach(function(b){ b.addEventListener('click', function(){ setLang(b.dataset.setLang); }); });
+  window.addEventListener('hashchange', show);
+
+  // avatar: local file → original Gamma image → initials
+  var img = document.getElementById('avatar-img'), tried = false;
+  img.addEventListener('error', function(){
+    if(!tried){ tried = true; img.src = 'https://imgproxy.gamma.app/resize/quality:80/resizing_type:fit/width:600/https://cdn.gamma.app/aysua33xvz3im36/generated-images/kSyNJassw-H5TxoiYTjRd.png'; }
+    else { document.getElementById('avatar').textContent = 'JC'; }
+  });
+
+  var q = new URLSearchParams(location.search).get('lang');
+  setLang(q || store('lang') || ((navigator.language||'').toLowerCase().indexOf('zh')===0 ? 'zh' : 'en'));
+  show();
+})();
+</script>
+</body>
+</html>
